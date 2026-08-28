@@ -1,0 +1,71 @@
+14.08
+Khởi tạo project
+tạo các bảng dữ liệu
+import prime data và cum data
+=========================================
+15.08
+thêm các bảng dữ liệu cho bộ lọc
+tạo giao diện bộ lọc
+16.08
+chỉnh sửa lại giao diện bộ lọc, bỏ filter date
+tạo bảng và biểu đồ cum yield theo thời gian
+18.08
+thêm cột tier cho 2 bảng cum và prime, thêm bộ lọc tier lọc dữ liệu cum, thêm bản thống kê yield daily by eqp
+19.08
+vẽ biểu đồ cum yield daily by eqp
+tạo bảng và vẽ biểu đồ prime yield daily by eqp
+20.08
+xây dựng tab yield eqp
+xây dựng tab yield slot by date, yield slot by eqp
+21.08
+tab yield eqp: tạo bảng và biểu đồ prime yield aging by product, bảng prime yield model by scrapcode, tạo thêm bộ lọc model để vẽ biểu đồ prime yield aiging by product
+thay đôi import excel sang import log
+thay đổi cơ chế import, khi import ngày 20 mà trong file bị lẫn dòng của ngày 19 thì vẫn import các dòng ngày 19 vào database của ngày 19, nếu import lại ngày 20 thì ngày 20 sẽ bị xóa
+(ngày được chọn trên giao diện là ngày bị xóa tất cả dữ liệu nếu đã tồn tại trong db) ngoài ra sẽ kiểm tra các dòng ngày 19 bị lẫn trong file ngày 20 nếu đã tồn tại trong db ngày 19 thì
+sẽ xóa các dòng đó đi và import lại
+22.08
+*LƯU Ý:
+lấy log prime ngày 20 lấy log cum ngày 20 đến 8h sáng (h lấy gần nhất) ngày 21 để lọc được hết tier
+có lot chạy ngày 20 nhưng tới 22 mới trackout
+*hiện tại đang có những lot xuất hiện trong cum ngày 20 và prime ngày 20 nhưng không đưa ra được tier (do trong file log ngày 20, lot đó có 1 dòng thuộc ngày 19, nên tất cả lot đó của ngày 20 bị NULL tier
+
+Chỉnh sửa: khi import cum ngày 20 thì tính lại tier ngược lại 4 ngày là (17, 18, 19, 20),
+import prime ngày 19 sẽ có cả log ngày 18 thì cần kiểm tra cum ngày 18 19 20 21 22
+loại bỏ tier null khi hiển thị bộ lọc và truy vấn (trong database vẫn có)
+
+tạo alarm khi slot phát sinh lỗi 2 lần trong 1 ngày hoặc 2 lần liên tiếp trong các ngày khác nhau
+cách tính: nếu import log prime ngày 21, slot đó fail = 1, ngày 20 không chạy (slot đó ko có dữ liệu), ngày 19 fail = 1 --> đưa ra alarm(vì đây là 2 lần liên tiếp) (date là ngày gần nhất tức là ngày 21)
+nếu import log prime ngày 21, slot đó fail, xong lần chạy liền trước của slot đó pass --> không xét cac ngày trước đó nữa (vì không fail liên tiếp)
+đưa dữ liệu lên bảng các cột DATE, EQP, CHAMBER, SLOT, START DATETIME(ngày giờ lỗi lần 1), END DATETIME (ngày giờ lỗi lần 2), FAIL QTY, SCRAP CODE (phân tách nhau bằng dấu phẩy), MODEL, LOTID (phân tách nhau bằng dấu phẩy)
+Bảng này phụ thuộc các bộ lọc From, To, Tỉer
+Khi click vào dòng trong bảng alarm sẽ mở ra 1 cửa sổ dialog hiện lịch sử fail của slot đó trong toàn bộ thời gian có trong bảng prime_data (ko dựa vào date trên bộ lọc), các cột cần có là DATE, TIME, MODEL, LOTID, SCRAP, FAIL QTY (hiện tất cả các dòng fail)
+tiêu đề là slot fail history: EQP: {EQP} CHAMBER: {CHAMBER} SLOT: {SLOT}
+
+24.08
+thay đổi cơ chế import thư viện, sau khi mở xong giao diện lên, tiến hành import các thư viện cần thiết, không để apply filter mới import.
+thêm popup loading khi bấm apply filter
+thêm tab file management: quản lý file prime, file cum, xuất dữ liệu excel, tạo file import tự động hàng ngày
+
+25.08
+tạo file launcher, mỗi lần mở app thì kiem tra phien ban tren server co trung voi o duoi may khong neu khong trùng thì sẽ copy về máy để chạy (chỉ copy các file cần thieets)
+Khi người đầu tiên bấm Launcher:
+Launcher thấy chưa có DB sẽ Kiểm tra có allow_create_database.flag
+
+Đổi tên thành database_initializing.flag để ngăn máy khác tạo đồng thời.
+Mở Aging_Yield.exe với quyền cho phép tạo DB.
+main.py gọi initialize_database().
+Sau khi tạo schema thành công, xóa database_initializing.flag.
+Từ lần sau, nếu DB mất mà không có allow_create_database.flag, Launcher báo lỗi và không tạo lại.
+tạo shortcat trỏ tới launcher
+Thêm ưu tiên các scrapcode hay gặp lõi nhieuf lên dầu bộ lọc scrapcode
+ 26.08 
+ thêm tab send mail: tạo bảng sender, receiver, nút testlogin, nút customize email
+27.08
+them nút send mail đã gửi được mail, hiển thị lịch sử gửi mail lên bảng
+
+28.08
+Thêm file gửi mail tự động
+sửa tiêu đề cho bảng trong tab yield_slot_tab, thay đổi các scrapcode hay gặp
+thay đổi đọc log file prime (lấy 7 ký tự đầu tên file -> lấy phần đầu tiên trước dấu gạch dưới của tên file)
+
+
